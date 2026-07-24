@@ -1,36 +1,35 @@
-# 🐾 PetStore AI — Yapay Zeka Destekli Evcil Hayvan Sahiplendirme Platformu (2026 Sürümü)
+# 🐾 PetStore AI — Yapay Zeka Destekli Evcil Hayvan Sahiplendirme Platformu (2026)
 
-Bu proje, **VB10 Staj programı (2026)** kapsamında geçen seneki "Pet Store" projesinin modern yazılım mimarisi, test otomasyonu ve üretken yapay zeka (GenAI) entegrasyonu ile **2026 standartlarına yükseltilmiş** halidir.
+[![VB10 Staj 2026](https://img.shields.io/badge/VB10--Staj-2026-blue.svg)](https://github.com/VB10/staj-2026-intern-assignments)
+[![.NET 8.0](https://img.shields.io/badge/.NET-8.0-purple.svg)](https://dotnet.microsoft.com/)
+[![React](https://img.shields.io/badge/React-18-blue.svg)](https://react.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
+[![Gemini API](https://img.shields.io/badge/Google--Gemini-API-orange.svg)](https://ai.google.dev/)
+[![Playwright](https://img.shields.io/badge/Playwright-E2E-red.svg)](https://playwright.dev/)
 
-## 📹 Proje Demo Videosu
-Projenin çalışan halini ve tüm teknik detaylarını içeren tanıtım videosunu aşağıdan izleyebilirsiniz:
-> 🔗 **[PetStore AI — YouTube Demo Video Linki](https://www.youtube.com/watch?v=RMi4EGH63fM)**
+Bu proje, **VB10 Staj Programı (2026)** kapsamında evcil hayvan sahiplendirme süreçlerini modern yazılım mimarisi, test otomasyonu ve üretken yapay zeka (GenAI) entegrasyonu ile **2026 standartlarına yükselten** çok katmanlı bir web platformudur.
 
 ---
 
-## 🚀 Hızlı Başlangıç (Sıfır Kurulum Altyapısı)
+## 📹 Proje Demo Videosu
 
-Projeyi yerel bilgisayarınızda çalıştırmak için veritabanı veya karmaşık ortamlar kurmanıza gerek yoktur. Her şey yerel dosya tabanlı (SQLite) ve otomatik başlatıcılarla kurgulanmıştır.
+Projenin çalışan halini, uçtan uca akışını ve tüm teknik detaylarını içeren tanıtım videosunu izleyebilirsiniz:
+> 🔗 **[PetStore AI — YouTube Demo Videosu](https://www.youtube.com/watch?v=RMi4EGH63fM)**
 
-### 1. Gemini API Anahtarını Tanımlama
-Yapay zeka asistanının ve resim tanıma özelliklerinin çalışması için bir Google Gemini API anahtarına ihtiyacınız vardır.
-*   [Google AI Studio](https://aistudio.google.com) adresinden **ücretsiz** bir API anahtarı oluşturun.
-*   Proje ana dizinindeki `.env` dosyasını metin editörüyle açın ve anahtarınızı girin:
-    ```env
-    GEMINI_API_KEY=AIzaSy...
-    ```
+---
 
-### 2. Kurulum ve Bağımlılıkların Yüklenmesi
-Tüm .NET, Node.js ve Python kütüphanelerini tek seferde kurmak için ana dizindeki **`setup.bat`** dosyasına çift tıklayın. Script gerekli tüm bağımlılıkları otomatik kuracaktır.
+## 👥 Ekip ve İş Bölümü
 
-### 3. Projeyi Çalıştırma
-Kurulum tamamlandıktan sonra, tüm servisleri (Backend API, AI FastAPI, React Web) tek tıkla başlatmak için **`run.bat`** dosyasına çift tıklayın. Tarayıcınız otomatik olarak `http://localhost:5173` adresinde açılacaktır.
+| Geliştirici | Rol ve Sorumluluklar |
+| :--- | :--- |
+| **Suzan** | **Backend & AI Architecture** <br> • .NET 8.0 Web API & EF Core SQLite Veritabanı Mimarisi <br> • RFC 9457 Problem Details Standart Hata Yönetimi <br> • Python FastAPI AI Servisi (Google Gemini API RAG & Vision) <br> • Custom AI Skill (`pet-generator`) Otomasyonu |
+| **Yağmur** | **Frontend & QA Automation** <br> • React + Vite + TypeScript Frontend Uygulaması <br> • Dark Mode & Glassmorphism UI/UX Tasarımı <br> • Playwright ile E2E & API Test Otomasyonu |
 
 ---
 
 ## 🏗️ Sistem Mimarisi ve Teknoloji Seçimleri
 
-Proje, günümüz mikroservis ve çok katmanlı mimari standartlarına uygun olarak 3 ana servisten oluşmaktadır:
+Proje, günümüz mikroservis standartlarına uygun olarak 3 bağımsız servisten oluşmaktadır:
 
 ```
                                ┌─────────────────────────┐
@@ -49,19 +48,35 @@ Proje, günümüz mikroservis ve çok katmanlı mimari standartlarına uygun ola
 ```
 
 ### 💻 1. Frontend: Pet Store Web (React + Vite + TypeScript)
-*   **Tasarım:** Modern karanlık mod temalı, cam efekti (glassmorphism) ve mikro animasyonlara sahip premium arayüz.
-*   **Bileşenler:** Sayfalama ve esnek filtrelemeli ilan listesi, optimistic favori ekleme, RAG tabanlı sohbet asistanı, yeni ilan ekleme/düzenleme ve görsel analizi içeren Yönetici Paneli.
-*   **Seçim Gerekçesi:** React'in yüksek hızı, geniş kütüphane desteği ve Vite'in hızlı derleme süresi modern web geliştirme standartlarına tam uyum sağlamaktadır.
+* **Tasarım:** Dark mode temalı, cam efekti (glassmorphism) ve responsive arayüz.
+* **Bileşenler:** Filtrelemeli ve sayfalamalı ilan listesi, optimistic favori mekanizması, RAG tabanlı AI sohbet paneli, ilan ekleme/düzenleme ve görsel analizi içeren Yönetici Paneli.
+* **Seçim Gerekçesi:** Tip güvenliği (TypeScript) ve Vite'ın yüksek derleme hızı.
 
 ### 🔌 2. Backend: Pet Store API (.NET 8.0 Web API)
-*   **Veritabanı:** SQLite & Entity Framework Core (Code-First yaklaşımı).
-*   **Seçim Gerekçesi:** SQLite dosya tabanlı bir veritabanı olduğu için sunum sırasında veritabanı sunucusu kurulum ihtiyacını ortadan kaldırır. `.Database.EnsureCreated()` fonksiyonu ile ilk açılışta veritabanı şeması ve test verileri (seed) sıfırdan otomatik oluşturulur.
-*   **Standartlar:** Swagger OpenAPI dökümantasyonu ve tutarlı hata formatı için **Problem Details (RFC 9457)** standardı uygulanmıştır.
+* **Veritabanı:** SQLite & Entity Framework Core (Code-First yaklaşımı ve otomatik Seed Data).
+* **Standartlar:** Swagger OpenAPI dökümantasyonu ve RFC 9457 Problem Details standart hata formatı.
 
 ### 🤖 3. AI Service: Akıllı Evcil Hayvan Asistanı (Python + FastAPI)
-*   **Altyapı:** FastAPI ve Google GenAI SDK.
-*   **RAG (Retrieval-Augmented Generation):** Yapay zeka asistanı uydurma cevaplar üretmez. Backend API'den sahiplendirilmeyi bekleyen gerçek hayvan listesini (context) çekerek, Gemini modeline bağlam olarak sunar ve kullanıcının yaşam tarzına en uygun gerçek hayvanları nedenleriyle önerir.
-*   **AI Vision:** Gemini Vision modeli kullanılarak sisteme yüklenen evcil hayvan resminden hayvanın türünü ve cinsini saniyeler içinde analiz edip tahmin eder.
+* **RAG (Retrieval-Augmented Generation):** Yapay zeka asistanı uydurma cevaplar üretmez. Veritabanındaki müsait hayvan listesini bağlam (context) olarak alıp, kullanıcının yaşam tarzına en uygun hayvanları nedenleriyle önerir.
+* **AI Vision:** Gemini Vision modeli ile yüklenen resimden hayvan tür ve cinsini otomatik analiz eder.
+
+---
+
+## 🚀 Hızlı Başlangıç (Sıfır Kurulum Altyapısı)
+
+Projeyi yerel bilgisayarınızda çalıştırmak için veritabanı veya karmaşık ortamlar kurmanıza gerek yoktur. Her şey dosya tabanlı (SQLite) ve otomatik script'lerle kurgulanmıştır.
+
+### 1. Gemini API Anahtarını Tanımlama
+* Proje ana dizinindeki `.env` dosyasını açın ve API anahtarınızı tanımlayın:
+  ```env
+  GEMINI_API_KEY=your_gemini_api_key_here
+  ```
+
+### 2. Kurulum ve Bağımlılıklar
+* Tüm bağımlılıkları yüklemek için ana dizindeki **`setup.bat`** dosyasını çalıştırın.
+
+### 3. Projeyi Çalıştırma
+* Servisleri (Backend, AI FastAPI, React Web) tek tıkla başlatmak için **`run.bat`** dosyasını çalıştırın. Tarayıcınız otomatik olarak `http://localhost:5173` adresinde açılacaktır.
 
 ---
 
@@ -69,16 +84,17 @@ Proje, günümüz mikroservis ve çok katmanlı mimari standartlarına uygun ola
 
 E2E (Uçtan Uca) ve API testleri için **Playwright (TypeScript)** kullanılmıştır.
 
-### Testleri Çalıştırma:
-1. `qa-tests` dizinine gidin: `cd qa-tests`
-2. Test bağımlılıklarını kurun: `npm install`
-3. Testleri çalıştırın: `npx playwright test`
+```bash
+cd qa-tests
+npm install
+npx playwright test
+```
 
 ### Test Kapsamı:
-*   **Web E2E:** Ana sayfa yükleme testi, ilan arama ve detaylarına gitme akışı, favorilere ekleme/çıkarma ve sepet akışı.
-*   **AI API:** `POST /generate-description` ve `POST /recommend-pet` endpoint'lerinin JSON çıktı şeması doğrulama testleri.
+* **Web E2E:** Ana sayfa yükleme, arama ve filtreleme akışı, favori ve sepet işlemleri.
+* **AI API:** `POST /generate-description` ve `POST /recommend-pet` endpoint'lerinin şema doğrulama testleri.
 
 ---
 
 ## 📄 Lisans ve Haklar
-Bu proje **VB10 2026 Staj Programı** ödev teslim standartlarına uygun olarak hazırlanmıştır. Projenin sunum detayları ve provası için [**SUNUM_REHBERI.md**](./SUNUM_REHBERI.md) dosyasını inceleyebilirsiniz.
+Bu proje **VB10 2026 Staj Programı** ödev teslim standartlarına uygun olarak geliştirilmiştir.
