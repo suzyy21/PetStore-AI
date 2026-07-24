@@ -1,0 +1,15 @@
+{
+  "name": "petstore-qa-tests",
+  "version": "1.0.0",
+  "description": "PetStore 2026 E2E E2E and API automation tests",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@playwright/test": "^1.42.1",
+    "@types/node": "^20.11.24",
+    "typescript": "^5.3.3"
+  }
+}
